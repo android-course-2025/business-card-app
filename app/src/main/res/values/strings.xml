@@ -3,6 +3,6 @@
     <string name="name">John Doe</string>
     <string name="title">Software Enginner</string>
     <string name="phone_number">+86 123 1212 2121</string>
-    <string name="linkin_account">\@linkInAccount</string>
+    <string name="linkedin_account">\@linkedInAccount</string>
     <string name="mail_address">john.doe@mail.com</string>
 </resources>
