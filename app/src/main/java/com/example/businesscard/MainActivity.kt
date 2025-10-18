@@ -1,7 +1,5 @@
 package com.example.businesscard
 
-import android.graphics.drawable.Icon
-import android.icu.text.CaseMap
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -19,14 +17,12 @@ import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -91,12 +87,10 @@ fun NameTitle(name: String, title: String, modifier: Modifier = Modifier) {
 fun ContactInfoContainer(phoneNumber: String, linkIn: String, email: String, modifier: Modifier = Modifier){
     Column (
         verticalArrangement = Arrangement.Center,
-//        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.padding(10.dp)
     ){
         ContactInfo(
             text = phoneNumber,
-//            icon = painterResource(R.drawable.ic_phone_call)
             icon = Icons.Filled.Call
         )
         ContactInfo(
@@ -118,15 +112,9 @@ fun ContactInfo(text: String, icon: ImageVector, modifier: Modifier = Modifier) 
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.padding(5.dp)
     ){
-//        Image(
-//            painter = icon,
-//            contentDescription = null,
-//            modifier = Modifier.size(18.dp)
-//        )
         Icon(
             imageVector = icon,
             contentDescription = text,
-//            tint = iconTint,
             tint = Color(0xFF194D80),
             modifier = Modifier.size(24.dp)
         )
