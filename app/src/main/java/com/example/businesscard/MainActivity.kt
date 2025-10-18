@@ -5,11 +5,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -17,6 +19,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -45,10 +49,17 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun NameTitle(name: String, title: String, modifier: Modifier = Modifier) {
+    val image = painterResource(R.drawable.ic_computer)
     Column (
         verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.padding(10.dp)
     ){
+        Image(
+            painter = image,
+            contentDescription = null,
+            modifier = Modifier.size(200.dp)
+        )
         Text(
             text = name,
             fontSize = 50.sp,
@@ -68,30 +79,50 @@ fun NameTitle(name: String, title: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun ContactInfo(phoneNumber: String, linkIn: String, email: String, modifier: Modifier = Modifier){
+fun ContactInfoContainer(phoneNumber: String, linkIn: String, email: String, modifier: Modifier = Modifier){
     Column (
         verticalArrangement = Arrangement.Center,
 //        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.padding(10.dp)
     ){
-        Text(
+        ContactInfo(
             text = phoneNumber,
-            fontSize = 18.sp,
-            textAlign = TextAlign.Center,
+            icon = painterResource(R.drawable.ic_phone_call)
         )
-        Text(
+        ContactInfo(
             text = linkIn,
-            fontSize = 18.sp,
-            textAlign = TextAlign.Center,
+            icon = painterResource(R.drawable.ic_linkedin)
         )
-        Text(
+        ContactInfo(
             text = email,
-            fontSize = 18.sp,
-            textAlign = TextAlign.Center,
+            icon = painterResource(R.drawable.ic_envelope)
         )
 
     }
 }
+
+@Composable
+fun ContactInfo(text: String, icon: Painter, modifier: Modifier = Modifier) {
+    Row (
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(5.dp)
+    ){
+        Image(
+            painter = icon,
+            contentDescription = null,
+            modifier = Modifier.size(18.dp)
+        )
+        Text(
+            text = text,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.W400,
+            textAlign = TextAlign.Center,
+            modifier= Modifier
+        )
+    }
+}
+
 
 @Composable
 fun BusinessCard() {
@@ -104,7 +135,7 @@ fun BusinessCard() {
     ){
         Row {  }
         NameTitle(stringResource(R.string.name), stringResource(R.string.title))
-        ContactInfo(
+        ContactInfoContainer(
             stringResource(R.string.phone_number),
             stringResource(R.string.linkin_account),
             stringResource(R.string.mail_address)
@@ -118,11 +149,6 @@ fun BusinessCard() {
 @Composable
 fun GreetingPreview() {
     BusinessCardTheme {
-        NameTitle(stringResource(R.string.name), stringResource(R.string.title))
-        ContactInfo(
-            stringResource(R.string.phone_number),
-            stringResource(R.string.linkin_account),
-            stringResource(R.string.mail_address)
-        )
+        BusinessCard()
     }
 }
