@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -102,8 +103,12 @@ fun BusinessCard() {
         horizontalAlignment = Alignment.CenterHorizontally,
     ){
         Row {  }
-        NameTitle("John Doe", "Software Enginner")
-        ContactInfo("+00 (00) 000 000", "@linkIn", "john.doe@mail.com")
+        NameTitle(stringResource(R.string.name), stringResource(R.string.title))
+        ContactInfo(
+            stringResource(R.string.phone_number),
+            stringResource(R.string.linkin_account),
+            stringResource(R.string.mail_address)
+        )
     }
 }
 @Preview(
@@ -113,7 +118,11 @@ fun BusinessCard() {
 @Composable
 fun GreetingPreview() {
     BusinessCardTheme {
-        NameTitle("John Doe", "Software Enginner")
-        ContactInfo("+00 (00) 000 000", "@linkIn", "john.doe@mail.com")
+        NameTitle(stringResource(R.string.name), stringResource(R.string.title))
+        ContactInfo(
+            stringResource(R.string.phone_number),
+            stringResource(R.string.linkin_account),
+            stringResource(R.string.mail_address)
+        )
     }
 }
